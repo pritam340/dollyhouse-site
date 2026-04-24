@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dollyhouse Nail & Beauty Bar | Luxury Nails in Brooklyn, NY</title>
+    <meta name="description" content="Dollyhouse Nail & Beauty Bar — Brooklyn's premier luxury nail salon.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rose: { 50:'#fff1f5',100:'#ffe4ed',200:'#ffc9db',300:'#ffa0bf',400:'#ff6a9d',500:'#ff3874',600:'#f0155a',700:'#c90d47',800:'#a50f3e',900:'#8a123a' },
+                        blush:'#fce4f0', champagne:'#c9a96e', gold:'#d4af37', cream:'#fef9f5',
+                    },
+                    fontFamily: { sans:['Inter','sans-serif'], serif:['Playfair Display','serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        *{scroll-behavior:smooth}
+        body{font-family:'Inter',sans-serif;background:#fef9f5;color:#2d2d2d;overflow-x:hidden}
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:#fff1f5}
+        ::-webkit-scrollbar-thumb{background:#ffc9db;border-radius:3px}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+        @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        @keyframes sparkle{0%,100%{opacity:0;transform:scale(0) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(180deg)}}
+        .animate-fade-up{animation:fadeUp .8s ease-out forwards}
+        .animate-float{animation:float 3s ease-in-out infinite}
+        .delay-100{animation-delay:100ms}.delay-200{animation-delay:200ms}.delay-300{animation-delay:300ms}.delay-400{animation-delay:400ms}
+        .observe-fade{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+        .observe-fade.visible{opacity:1;transform:translateY(0)}
+        .observe-scale{opacity:0;transform:scale(.92);transition:all .7s cubic-bezier(.4,0,.2,1)}
+        .observe-scale.visible{opacity:1;transform:scale(1)}
+        .observe-left{opacity:0;transform:translateX(-40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+        .observe-left.visible{opacity:1;transform:translateX(0)}
+        .observe-right{opacity:0;transform:translateX(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+        .observe-right.visible{opacity:1;transform:translateX(0)}
+        .gold-shimmer{background:linear-gradient(90deg,#c9a96e 0%,#f0d89a 25%,#c9a96e 50%,#f0d89a 75%,#c9a96e 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite}
+        .glass-card{background:rgba(255,255,255,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,192,203,.3)}
+        .glass-card-pink{background:rgba(255,225,237,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,154,182,.2)}
+        .hero-overlay{background:linear-gradient(135deg,rgba(255,241,245,.92) 0%,rgba(255,224,237,.85) 40%,rgba(255,200,220,.75) 100%)}
+        .pink-glow{box-shadow:0 0 60px rgba(255,56,116,.15),0 0 120px rgba(255,56,116,.05)}
+        .pink-glow-sm{box-shadow:0 0 30px rgba(255,56,116,.1)}
+        .blob-pink{background:radial-gradient(circle,rgba(255,106,157,.15) 0%,transparent 70%);filter:blur(40px)}
+        .blob-gold{background:radial-gradient(circle,rgba(201,169,110,.1) 0%,transparent 70%);filter:blur(40px)}
+        .service-card{transition:all .4s cubic-bezier(.4,0,.2,1)}.service-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(255,56,116,.15)}
+        .service-item{transition:all .2s ease}.service-item:hover{padding-left:4px}
+        .testimonial-card{transition:all .4s ease}.testimonial-card:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(255,56,116,.1)}
+        .btn-primary{background:linear-gradient(135deg,#ff3874 0%,#ff6a9d 50%,#ff3874 100%);background-size:200% auto;transition:all .3s ease}
+        .btn-primary:hover{background-position:right center;transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,56,116,.35)}
+        .btn-secondary{background:transparent;border:1.5px solid #ff3874;color:#ff3874;transition:all .3s ease}
+        .btn-secondary:hover{background:#ff3874;color:white;transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,56,116,.25)}
+        .btn-gold{background:linear-gradient(135deg,#c9a96e 0%,#d4af37 50%,#c9a96e 100%);background-size:200% auto;color:white;transition:all .3s ease}
+        .btn-gold:hover{background-position:right center;transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,169,110,.4)}
+        .marquee-track{animation:marquee 30s linear infinite}.marquee-track:hover{animation-play-state:paused}
+        .champagne-badge{background:linear-gradient(135deg,#c9a96e 0%,#f0d89a 50%,#c9a96e 100%);background-size:200% auto;animation:shimmer 3s linear infinite}
+        .section-divider{width:60px;height:2px;background:linear-gradient(90deg,#ff3874,#c9a96e);border-radius:1px}
+        .sparkle{position:absolute;width:8px;height:8px;background:#c9a96e;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:sparkle 3s ease-in-out infinite}
+        .gallery-photo{position:relative;overflow:hidden;border-radius:1.25rem;cursor:pointer;transition:all .5s cubic-bezier(.4,0,.2,1)}
+        .gallery-photo:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 25px 60px rgba(255,56,116,.2)}
+        .gallery-photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+        .gallery-photo:hover img{transform:scale(1.08)}
+        .gallery-photo .overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(30,5,15,.9) 0%,rgba(255,56,116,.3) 35%,transparent 60%);opacity:0;transition:opacity .5s ease;display:flex;flex-direction:column;justify-content:flex-end;padding:1.75rem}
+        .gallery-photo:hover .overlay{opacity:1}
+        .gallery-photo .overlay .quote{font-family:'Playfair Display',serif;font-style:italic}
+        .lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:1.5rem}
+        .lightbox.active{display:flex}
+        .lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:1rem;box-shadow:0 20px 80px rgba(255,56,116,.3)}
+        .wait-badge{background:linear-gradient(135deg,#c9a96e 0%,#f0d89a 50%,#c9a96e 100%);background-size:200% auto;animation:shimmer 3s linear infinite}
+        .nav-link{position:relative}
+        .nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:linear-gradient(90deg,#ff3874,#c9a96e);border-radius:1px;transition:width .3s ease}
+        .nav-link:hover::after,.nav-link.active::after{width:100%}
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAV — BIGGER & PROMINENT ========== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8">
+            <div class="flex items-center h-[72px] gap-4 lg:gap-6">
+                <!-- Logo — Bigger -->
+                <a href="#home" class="flex items-center gap-2.5 shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-rose-400 flex items-center justify-center shadow-lg shadow-rose-500/25">
+                        <iconify-icon icon="lucide:sparkles" class="text-white text-lg"></iconify-icon>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-serif text-[17px] font-bold text-rose-900 tracking-tight">Dollyhouse</span>
+                        <span class="text-[8px] font-semibold tracking-[0.18em] uppercase text-champagne/80">Nail & Beauty Bar</span>
+                    </div>
+                </a>
+
+                <div class="flex-1"></div>
+
+                <!-- Nav Links — Bigger text, with underline effect -->
+                <div class="hidden lg:flex items-center gap-7">
+                    <a href="#home" class="nav-link text-[13px] font-semibold text-rose-700/70 hover:text-rose-600 transition-colors">Home</a>
+                    <a href="#services" class="nav-link text-[13px] font-semibold text-rose-700/70 hover:text-rose-600 transition-colors">Services</a>
+                    <a href="#about" class="nav-link text-[13px] font-semibold text-rose-700/70 hover:text-rose-600 transition-colors">About</a>
+                    <a href="#gallery" class="nav-link text-[13px] font-semibold text-rose-700/70 hover:text-rose-600 transition-colors">Gallery</a>
+                    <a href="#contact" class="nav-link text-[13px] font-semibold text-rose-700/70 hover:text-rose-600 transition-colors">Contact</a>
+                </div>
+
+                <!-- Phone — Bigger -->
+                <a href="tel:+13472546194" class="hidden md:flex items-center gap-2 text-[13px] font-semibold text-rose-600 hover:text-rose-400 transition-colors shrink-0">
+                    <div class="w-8 h-8 rounded-lg bg-rose-50 flex items-center justify-center">
+                        <iconify-icon icon="lucide:phone" class="text-sm text-rose-500"></iconify-icon>
+                    </div>
+                    (347) 254-6194
+                </a>
+
+                <!-- Book Now — Bigger button -->
+                <a href="#book" class="btn-primary px-6 py-2.5 rounded-full text-[13px] font-semibold text-white flex items-center gap-2 shrink-0 shadow-lg shadow-rose-500/20">
+                    <iconify-icon icon="lucide:calendar" class="text-sm"></iconify-icon>
+                    Book Now
+                </a>
+
+                <!-- Mobile menu button -->
+                <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center shrink-0 hover:bg-rose-100 transition-colors">
+                    <iconify-icon icon="lucide:menu" class="text-lg text-rose-600" id="menuIcon"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="lg:hidden overflow-hidden transition-all duration-400" style="max-height:0;">
+                <div class="pb-5 pt-1 border-t border-rose-200/30 flex flex-col gap-1">
+                    <a href="#home" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-semibold text-rose-700/70 hover:text-rose-600 hover:bg-rose-50 transition-all">
+                        <iconify-icon icon="lucide:home" class="text-base text-rose-400"></iconify-icon>Home
+                    </a>
+                    <a href="#services" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-semibold text-rose-700/70 hover:text-rose-600 hover:bg-rose-50 transition-all">
+                        <iconify-icon icon="lucide:sparkles" class="text-base text-rose-400"></iconify-icon>Services
+                    </a>
+                    <a href="#about" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-semibold text-rose-700/70 hover:text-rose-600 hover:bg-rose-50 transition-all">
+                        <iconify-icon icon="lucide:gem" class="text-base text-rose-400"></iconify-icon>About
+                    </a>
+                    <a href="#gallery" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-semibold text-rose-700/70 hover:text-rose-600 hover:bg-rose-50 transition-all">
+                        <iconify-icon icon="lucide:camera" class="text-base text-rose-400"></iconify-icon>Gallery
+                    </a>
+                    <a href="#contact" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-[14px] font-semibold text-rose-700/70 hover:text-rose-600 hover:bg-rose-50 transition-all">
+                        <iconify-icon icon="lucide:map-pin" class="text-base text-rose-400"></iconify-icon>Contact
+                    </a>
+                    <div class="mt-2 px-4">
+                        <a href="tel:+13472546194" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-rose-50 text-[14px] font-semibold text-rose-600 hover:bg-rose-100 transition-colors">
+                            <iconify-icon icon="lucide:phone" class="text-base"></iconify-icon>(347) 254-6194
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920&q=80&auto=format&fit=crop" alt="Dollyhouse" class="w-full h-full object-cover"><div class="hero-overlay absolute inset-0"></div></div>
+        <div class="blob-pink absolute top-20 right-10 w-[500px] h-[500px] rounded-full opacity-60"></div>
+        <div class="blob-gold absolute bottom-20 left-10 w-[400px] h-[400px] rounded-full opacity-40"></div>
+        <div class="sparkle top-[15%] right-[20%]"></div>
+        <div class="sparkle top-[30%] right-[10%]" style="animation-delay:1s;width:6px;height:6px"></div>
+        <div class="sparkle top-[60%] left-[15%]" style="animation-delay:2s;width:10px;height:10px"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 pt-28 pb-16 w-full">
+            <div class="max-w-2xl">
+                <div class="animate-fade-up inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8"><span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span><span class="text-xs font-medium tracking-wide text-rose-700">Brooklyn's Premier Nail Destination</span></div>
+                <h1 class="animate-fade-up delay-100 font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight text-rose-950 mb-6">Luxury Nails.<br><span class="gold-shimmer">Elevated</span> Beauty<br>Experience.</h1>
+                <p class="animate-fade-up delay-200 text-lg sm:text-xl text-rose-800/70 font-light leading-relaxed max-w-lg mb-10">Step into a world of elegance where every detail is designed to make you feel extraordinary.</p>
+                <div class="animate-fade-up delay-300 flex flex-wrap gap-4 mb-12">
+                    <a href="#book" class="btn-primary px-8 py-4 rounded-full text-base font-medium text-white inline-flex items-center gap-2.5 shadow-xl shadow-rose-500/20"><iconify-icon icon="lucide:calendar" class="text-lg"></iconify-icon>Book Appointment</a>
+                    <a href="tel:+13472546194" class="btn-secondary px-8 py-4 rounded-full text-base font-medium inline-flex items-center gap-2.5"><iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon>Call Now</a>
+                </div>
+                <div class="animate-fade-up delay-400 flex flex-wrap items-center gap-6 text-sm text-rose-700/60">
+                    <div class="flex items-center gap-2"><div class="flex -space-x-1"><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon></div><span class="font-medium text-rose-800">4.9</span><span>(500+ reviews)</span></div>
+                    <div class="w-px h-4 bg-rose-200 hidden sm:block"></div>
+                    <a href="https://www.instagram.com/dolly.nailbar?igsh=cXV3cGtuNWFtOHRw" target="_blank" class="flex items-center gap-1.5 hover:text-rose-500 transition-colors"><iconify-icon icon="mdi:instagram" class="text-rose-400"></iconify-icon><span>@dolly.nailbar</span></a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float"><div class="w-6 h-10 rounded-full border-2 border-rose-300/50 flex items-start justify-center p-1.5"><div class="w-1.5 h-3 rounded-full bg-rose-400 animate-pulse"></div></div></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="relative py-6 bg-gradient-to-r from-champagne/10 via-champagne/20 to-champagne/10 border-y border-champagne/20 overflow-hidden">
+        <div class="flex"><div class="marquee-track flex items-center gap-12 whitespace-nowrap">
+            <span class="flex items-center gap-3 text-sm font-medium text-champagne"><iconify-icon icon="lucide:wine" class="text-lg"></iconify-icon>Complimentary Champagne With Every Visit</span><span class="text-champagne/30">✦</span>
+            <span class="flex items-center gap-3 text-sm font-medium text-rose-500"><iconify-icon icon="lucide:sparkles" class="text-lg"></iconify-icon>Luxury Nail Art & Designs</span><span class="text-champagne/30">✦</span>
+            <span class="flex items-center gap-3 text-sm font-medium text-champagne"><iconify-icon icon="lucide:heart" class="text-lg"></iconify-icon>Premium Products Only</span><span class="text-champagne/30">✦</span>
+            <span class="flex items-center gap-3 text-sm font-medium text-rose-500"><iconify-icon icon="lucide:gem" class="text-lg"></iconify-icon>Brooklyn's Most Instagram-Worthy Salon</span><span class="text-champagne/30">✦</span>
+            <span class="flex items-center gap-3 text-sm font-medium text-champagne"><iconify-icon icon="lucide:wine" class="text-lg"></iconify-icon>Complimentary Champagne With Every Visit</span><span class="text-champagne/30">✦</span>
+            <span class="flex items-center gap-3 text-sm font-medium text-rose-500"><iconify-icon icon="lucide:sparkles" class="text-lg"></iconify-icon>Luxury Nail Art & Designs</span><span class="text-champagne/30">✦</span>
+            <span class="flex items-center gap-3 text-sm font-medium text-champagne"><iconify-icon icon="lucide:heart" class="text-lg"></iconify-icon>Premium Products Only</span><span class="text-champagne/30">✦</span>
+            <span class="flex items-center gap-3 text-sm font-medium text-rose-500"><iconify-icon icon="lucide:gem" class="text-lg"></iconify-icon>Brooklyn's Most Instagram-Worthy Salon</span><span class="text-champagne/30">✦</span>
+        </div></div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="relative py-24 lg:py-32 overflow-hidden">
+        <div class="blob-pink absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <div class="observe-fade inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card-pink mb-6"><iconify-icon icon="lucide:sparkles" class="text-rose-500 text-sm"></iconify-icon><span class="text-xs font-medium tracking-wide text-rose-600">Our Services</span></div>
+                <h2 class="observe-fade font-serif text-4xl sm:text-5xl font-bold tracking-tight text-rose-950 mb-5">What We Offer</h2>
+                <p class="observe-fade text-lg text-rose-700/60 font-light leading-relaxed">Every service is a luxurious experience.</p>
+                <div class="observe-fade section-divider mx-auto mt-6"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div class="observe-fade service-card glass-card rounded-3xl p-8 group"><div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-100 to-rose-50 flex items-center justify-center mb-6 group-hover:from-rose-200 group-hover:to-rose-100 transition-colors"><iconify-icon icon="lucide:hand" class="text-2xl text-rose-500"></iconify-icon></div><h3 class="font-serif text-2xl font-semibold text-rose-950 mb-2">Manicures</h3><p class="text-sm text-rose-600/50 mb-6">Classic to luxury.</p><ul class="space-y-3"><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Manicure</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Gel Manicures</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>French Manicures</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Acrylic Nails</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Dip Powder</li></ul></div>
+                <div class="observe-fade delay-100 service-card glass-card rounded-3xl p-8 group"><div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-champagne/20 to-champagne/5 flex items-center justify-center mb-6 group-hover:from-champagne/30 group-hover:to-champagne/10 transition-colors"><iconify-icon icon="lucide:palette" class="text-2xl text-champagne"></iconify-icon></div><h3 class="font-serif text-2xl font-semibold text-rose-950 mb-2">Nail Art</h3><p class="text-sm text-rose-600/50 mb-6">Express yourself.</p><ul class="space-y-3"><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-champagne text-base shrink-0"></iconify-icon>Nail Art</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-champagne text-base shrink-0"></iconify-icon>Chrome & Mirror Finish</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-champagne text-base shrink-0"></iconify-icon>3D Art & Charms</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-champagne text-base shrink-0"></iconify-icon>Custom Designs</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-champagne text-base shrink-0"></iconify-icon>Seasonal Themes</li></ul></div>
+                <div class="observe-fade delay-200 service-card glass-card rounded-3xl p-8 group"><div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-100 to-rose-50 flex items-center justify-center mb-6 group-hover:from-rose-200 group-hover:to-rose-100 transition-colors"><iconify-icon icon="lucide:footprints" class="text-2xl text-rose-500"></iconify-icon></div><h3 class="font-serif text-2xl font-semibold text-rose-950 mb-2">Pedicures & Massages</h3><p class="text-sm text-rose-600/50 mb-6">Relax and rejuvenate.</p><ul class="space-y-3"><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Foot Massages</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Hand & Foot Massages</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Exfoliation</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Spa Treatments</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Paraffin Therapy</li></ul></div>
+                <div class="observe-fade service-card glass-card rounded-3xl p-8 group"><div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-champagne/20 to-champagne/5 flex items-center justify-center mb-6 group-hover:from-champagne/30 group-hover:to-champagne/10 transition-colors"><iconify-icon icon="lucide:eye" class="text-2xl text-champagne"></iconify-icon></div><h3 class="font-serif text-2xl font-semibold text-rose-950 mb-2">Beauty Enhancements</h3><p class="text-sm text-rose-600/50 mb-6">Complete your look.</p><ul class="space-y-3"><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-champagne text-base shrink-0"></iconify-icon>Eyelash Extensions</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-champagne text-base shrink-0"></iconify-icon>Lash Lift & Tint</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-champagne text-base shrink-0"></iconify-icon>Brow Shaping</li></ul></div>
+                <div class="observe-fade delay-100 service-card glass-card rounded-3xl p-8 group"><div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-100 to-rose-50 flex items-center justify-center mb-6 group-hover:from-rose-200 group-hover:to-rose-100 transition-colors"><iconify-icon icon="lucide:users" class="text-2xl text-rose-500"></iconify-icon></div><h3 class="font-serif text-2xl font-semibold text-rose-950 mb-2">Everyone Welcome</h3><p class="text-sm text-rose-600/50 mb-6">Beauty has no limits.</p><ul class="space-y-3"><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Children's Manicures</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Men's Manicures</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Group & Party Packages</li><li class="service-item flex items-center gap-3 text-sm text-rose-800/80"><iconify-icon icon="lucide:check-circle-2" class="text-rose-400 text-base shrink-0"></iconify-icon>Bridal Packages</li></ul></div>
+                <div class="observe-fade delay-200 service-card rounded-3xl p-8 relative overflow-hidden" style="background:linear-gradient(135deg,#ff3874 0%,#ff6a9d 50%,#c90d47 100%);">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center mb-6"><iconify-icon icon="lucide:phone" class="text-2xl text-white"></iconify-icon></div>
+                        <h3 class="font-serif text-2xl font-semibold text-white mb-2">Call for Pricing</h3>
+                        <p class="text-sm text-white/70 mb-6">Prices vary by design complexity.</p>
+                        <a href="tel:+13472546194" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-rose-600 text-sm font-semibold hover:bg-rose-50 transition-colors shadow-lg"><iconify-icon icon="lucide:phone" class="text-base"></iconify-icon>(347) 254-6194</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAMPAGNE -->
+    <section class="relative py-20 lg:py-24 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-rose-950 via-rose-900 to-rose-950"></div>
+        <div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 30% 50%,rgba(255,106,157,.3) 0%,transparent 50%),radial-gradient(circle at 70% 50%,rgba(201,169,110,.3) 0%,transparent 50%)"></div>
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="observe-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-champagne/10 border border-champagne/20 mb-8"><iconify-icon icon="lucide:wine" class="text-champagne text-sm"></iconify-icon><span class="text-xs font-medium tracking-wide text-champagne">Signature Experience</span></div>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-white mb-6 leading-[1.1]">Complimentary<br><span class="gold-shimmer">Champagne</span><br>Experience</h2>
+                    <p class="text-lg text-rose-200/70 font-light leading-relaxed">Every visit includes a complimentary glass of chilled champagne — because you deserve to be celebrated.</p>
+                </div>
+                <div class="observe-right relative">
+                    <div class="relative rounded-3xl overflow-hidden pink-glow"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700&q=80&auto=format&fit=crop" alt="Champagne" class="w-full h-[350px] lg:h-[450px] object-cover"><div class="absolute inset-0 bg-gradient-to-t from-rose-950/40 to-transparent"></div></div>
+                    <div class="absolute -bottom-4 -left-4 lg:-bottom-6 lg:-left-6 champagne-badge px-6 py-3 rounded-2xl shadow-xl animate-float"><div class="flex items-center gap-2"><iconify-icon icon="lucide:sparkles" class="text-white text-lg"></iconify-icon><span class="text-sm font-semibold text-white">With Every Visit</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="relative py-24 lg:py-32 overflow-hidden">
+        <div class="blob-gold absolute top-0 left-0 w-[500px] h-[500px] rounded-full opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="observe-left relative order-2 lg:order-1"><div class="relative"><div class="rounded-3xl overflow-hidden pink-glow-sm"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700&q=80&auto=format&fit=crop" alt="Salon" class="w-full h-[400px] lg:h-[550px] object-cover"></div><div class="absolute -bottom-6 -right-4 lg:-right-8 glass-card rounded-2xl p-5 shadow-xl"><div class="flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-rose-400 flex items-center justify-center"><iconify-icon icon="lucide:heart" class="text-white text-xl"></iconify-icon></div><div><div class="text-2xl font-bold text-rose-950">5,000+</div><div class="text-xs text-rose-600/60">Happy Clients</div></div></div></div></div></div>
+                <div class="observe-right order-1 lg:order-2">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card-pink mb-6"><iconify-icon icon="lucide:gem" class="text-rose-500 text-sm"></iconify-icon><span class="text-xs font-medium tracking-wide text-rose-600">Our Story</span></div>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-rose-950 mb-6 leading-[1.1]">Where Beauty Meets <span class="gold-shimmer">Luxury</span></h2>
+                    <p class="text-lg text-rose-700/60 font-light leading-relaxed mb-6">Born from a passion for exceptional nail care, Dollyhouse was created to redefine what a salon experience should feel like.</p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4"><div class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center shrink-0 mt-0.5"><iconify-icon icon="lucide:shield-check" class="text-rose-500"></iconify-icon></div><div><h4 class="text-sm font-semibold text-rose-900 mb-0.5">Premium Products Only</h4><p class="text-sm text-rose-600/50">Non-toxic, cruelty-free.</p></div></div>
+                        <div class="flex items-start gap-4"><div class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center shrink-0 mt-0.5"><iconify-icon icon="lucide:sparkles" class="text-rose-500"></iconify-icon></div><div><h4 class="text-sm font-semibold text-rose-900 mb-0.5">Master Nail Technicians</h4><p class="text-sm text-rose-600/50">Latest techniques and trends.</p></div></div>
+                        <div class="flex items-start gap-4"><div class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center shrink-0 mt-0.5"><iconify-icon icon="lucide:heart-handshake" class="text-rose-500"></iconify-icon></div><div><h4 class="text-sm font-semibold text-rose-900 mb-0.5">Personalized Experience</h4><p class="text-sm text-rose-600/50">Tailored to your unique style.</p></div></div>
+                    </div>
+                    <a href="#book" class="btn-primary px-8 py-3.5 rounded-full text-sm font-medium text-white inline-flex items-center gap-2">Experience Dollyhouse <iconify-icon icon="lucide:arrow-right"></iconify-icon></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="relative py-24 lg:py-28 bg-gradient-to-b from-rose-50/50 to-cream overflow-hidden">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16"><div class="observe-fade inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card-pink mb-6"><iconify-icon icon="lucide:message-circle-heart" class="text-rose-500 text-sm"></iconify-icon><span class="text-xs font-medium tracking-wide text-rose-600">Client Love</span></div><h2 class="observe-fade font-serif text-4xl sm:text-5xl font-bold tracking-tight text-rose-950 mb-5">What Our Clients Say</h2><div class="observe-fade section-divider mx-auto"></div></div>
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="observe-fade testimonial-card glass-card rounded-3xl p-8"><div class="flex gap-1 mb-4"><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon></div><p class="text-rose-800/70 font-light leading-relaxed mb-6">"The most beautiful salon I've ever been to. My nails came out flawless. The champagne was a lovely touch!"</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-300 to-rose-200 flex items-center justify-center"><span class="text-sm font-semibold text-rose-700">JM</span></div><div><div class="text-sm font-semibold text-rose-900">Jessica M.</div><div class="text-xs text-rose-500/50">Regular Client</div></div></div></div>
+                <div class="observe-fade delay-100 testimonial-card glass-card rounded-3xl p-8"><div class="flex gap-1 mb-4"><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon></div><p class="text-rose-800/70 font-light leading-relaxed mb-6">"I came for my wedding nails and the team went above and beyond. The nail art was exactly what I envisioned."</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-champagne/40 to-champagne/20 flex items-center justify-center"><span class="text-sm font-semibold text-champagne">AT</span></div><div><div class="text-sm font-semibold text-rose-900">Ashley T.</div><div class="text-xs text-rose-500/50">Bridal Client</div></div></div></div>
+                <div class="observe-fade delay-200 testimonial-card glass-card rounded-3xl p-8"><div class="flex gap-1 mb-4"><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon><iconify-icon icon="lucide:star" class="text-champagne text-sm"></iconify-icon></div><p class="text-rose-800/70 font-light leading-relaxed mb-6">"Found my forever nail spot! The staff is so friendly and talented. The foot massage was life-changing."</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-300 to-rose-200 flex items-center justify-center"><span class="text-sm font-semibold text-rose-700">KR</span></div><div><div class="text-sm font-semibold text-rose-900">Keisha R.</div><div class="text-xs text-rose-500/50">VIP Member</div></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="relative py-24 lg:py-32 overflow-hidden">
+        <div class="blob-pink absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full opacity-25"></div>
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-10"><div class="observe-fade inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card-pink mb-6"><iconify-icon icon="lucide:camera" class="text-rose-500 text-sm"></iconify-icon><span class="text-xs font-medium tracking-wide text-rose-600">Our Work</span></div><h2 class="observe-fade font-serif text-4xl sm:text-5xl font-bold tracking-tight text-rose-950 mb-5">Nail Art Gallery</h2><p class="observe-fade text-lg text-rose-700/60 font-light leading-relaxed">Every set tells a story. Hover to feel it.</p><div class="observe-fade section-divider mx-auto mt-6"></div></div>
+            <div class="observe-fade text-center mb-12"><a href="https://www.instagram.com/dolly.nailbar?igsh=cXV3cGtuNWFtOHRw" target="_blank" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-white text-sm font-medium shadow-lg shadow-rose-500/20 hover:shadow-rose-500/40 hover:scale-105 transition-all" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);"><iconify-icon icon="mdi:instagram" class="text-xl"></iconify-icon>Follow @dolly.nailbar<iconify-icon icon="lucide:external-link" class="text-sm opacity-70"></iconify-icon></a></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div class="observe-scale gallery-photo aspect-[3/4]" onclick="openLightbox(this)"><img src="https://z-cdn-media.chatglm.cn/files/59caafbb-8d67-4c1a-b266-49bd7b8bb20f.jpeg?auth_key=1876493519-ed406290821d49a4aea92ac2104aeb11-0-3aaa71b5ee5031bdf19ee6d7f735e51e" alt="Cherry & Hearts" loading="lazy"><div class="overlay"><span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne/80 mb-2">Cherry & Hearts</span><p class="quote text-base lg:text-lg text-white/90 leading-relaxed">"Some stories are written in red — this one wears cherries and crystal hearts, and whispers romance with every gesture."</p></div></div>
+                <div class="observe-scale delay-100 gallery-photo aspect-[3/4]" onclick="openLightbox(this)"><img src="https://z-cdn-media.chatglm.cn/files/8d44e89c-4792-4da0-ba95-a29df10d2a49.jpeg?auth_key=1876493519-1ab70de1ee194100be805416fb26667a-0-e803d55c3b20e7f5e2a7be0ff3a04a48" alt="Hearts & Flowers" loading="lazy"><div class="overlay"><span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne/80 mb-2">Hearts & Flowers</span><p class="quote text-base lg:text-lg text-white/90 leading-relaxed">"Love doesn't need a reason — it needs tiny flowers, scattered hearts, and hands that know how to hold beauty gently."</p></div></div>
+                <div class="observe-scale delay-200 gallery-photo aspect-[3/4]" onclick="openLightbox(this)"><img src="https://z-cdn-media.chatglm.cn/files/b8256124-dc41-4188-a3ef-7cfbadd5422d.jpeg?auth_key=1876493519-861e732b1bbf433db9c832cadf35eb78-0-23a93fd14e0abaddd2f994e671afee61" alt="Lips & Line Art" loading="lazy"><div class="overlay"><span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne/80 mb-2">Lips & Line Art</span><p class="quote text-base lg:text-lg text-white/90 leading-relaxed">"Bold lips. Clean lines. A silent language spoken through fingertips — unapologetic, fearless, and impossible to ignore."</p></div></div>
+                <div class="observe-scale gallery-photo aspect-[3/4]" onclick="openLightbox(this)"><img src="https://z-cdn-media.chatglm.cn/files/6aa2b76b-43d1-440c-b29a-3b432ecf594b.jpeg?auth_key=1876493519-ba5ecb3d11c64c0da41698a9e1812494-0-b9e9a4c51090b9e5a65ac632c8e84512" alt="French Pink" loading="lazy"><div class="overlay"><span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne/80 mb-2">French Pink Elegance</span><p class="quote text-base lg:text-lg text-white/90 leading-relaxed">"Elegance is not about being noticed — it is about being remembered. Soft pink, white tips, and a silence that speaks louder than gold."</p></div></div>
+                <div class="observe-scale delay-100 gallery-photo aspect-[3/4]" onclick="openLightbox(this)"><img src="https://z-cdn-media.chatglm.cn/files/284873b7-6da2-4b69-b321-b1e30480b627.jpeg?auth_key=1876493519-2baee9e6059f44afb1ed5669aab0e099-0-1d5f72e4bc75af080c673690fe80c393" alt="3D Bows" loading="lazy"><div class="overlay"><span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne/80 mb-2">3D Bows & Sparkles</span><p class="quote text-base lg:text-lg text-white/90 leading-relaxed">"We sculpt dreams onto nails — little bows that untie themselves into sparkle and light, because fairy tales belong on your hands too."</p></div></div>
+                <div class="observe-scale delay-200 gallery-photo aspect-[3/4]" onclick="openLightbox(this)"><img src="https://z-cdn-media.chatglm.cn/files/5358d83e-fbaf-453b-abbf-eb937f9870e0.jpeg?auth_key=1876493519-adfe12e0c6184c14beec69946f37ce79-0-955531f994ce96bc09cbe84bdf8fdd0e" alt="French & Rings" loading="lazy"><div class="overlay"><span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne/80 mb-2">French Pink & Rings</span><p class="quote text-base lg:text-lg text-white/90 leading-relaxed">"Luxury is not loud — it whispers through diamonds stacked on gold, through pink tips that catch the light, through hands born to be adorned."</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()"><button class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-colors z-10" onclick="closeLightbox()"><iconify-icon icon="lucide:x" class="text-white text-xl"></iconify-icon></button><img id="lightboxImg" src="" alt="Full View"></div>
+
+    <!-- BOOKING -->
+    <section id="book" class="relative py-24 lg:py-28 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-rose-100 via-rose-50 to-blush"></div>
+        <div class="max-w-4xl mx-auto px-5 lg:px-8 relative z-10">
+            <div class="observe-fade glass-card rounded-[2rem] p-8 lg:p-14 text-center pink-glow">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 border border-rose-100 mb-6"><iconify-icon icon="lucide:calendar-heart" class="text-rose-500 text-sm"></iconify-icon><span class="text-xs font-medium tracking-wide text-rose-600">Book Now</span></div>
+                <h2 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-rose-950 mb-5">Ready for Your<br><span class="gold-shimmer">Glow Up</span>?</h2>
+                <p class="text-lg text-rose-700/60 font-light leading-relaxed max-w-xl mx-auto mb-10">Reserve your chair. Walk-ins welcome.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="tel:+13472546194" class="btn-primary px-8 py-4 rounded-full text-base font-medium text-white inline-flex items-center gap-2.5 shadow-xl shadow-rose-500/20"><iconify-icon icon="lucide:phone" class="text-lg"></iconify-icon>Call to Book</a>
+                    <a href="https://maps.app.goo.gl/c2hZPzdgvzmRm8dx9" target="_blank" class="btn-gold px-8 py-4 rounded-full text-base font-medium inline-flex items-center gap-2.5 shadow-xl shadow-champagne/20"><iconify-icon icon="lucide:map-pin" class="text-lg"></iconify-icon>Visit Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="relative py-24 lg:py-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <div class="observe-fade inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card-pink mb-6"><iconify-icon icon="lucide:map-pin" class="text-rose-500 text-sm"></iconify-icon><span class="text-xs font-medium tracking-wide text-rose-600">Find Us</span></div>
+                <h2 class="observe-fade font-serif text-4xl sm:text-5xl font-bold tracking-tight text-rose-950 mb-5">Visit Dollyhouse</h2>
+                <div class="observe-fade section-divider mx-auto"></div>
+            </div>
+            <div class="grid lg:grid-cols-5 gap-8 lg:gap-12">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="observe-left glass-card rounded-2xl p-6 group hover:shadow-lg transition-shadow"><div class="flex items-start gap-4"><div class="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center shrink-0 group-hover:bg-rose-100 transition-colors"><iconify-icon icon="lucide:map-pin" class="text-xl text-rose-500"></iconify-icon></div><div><h4 class="text-sm font-semibold text-rose-900 mb-1">Address</h4><p class="text-sm text-rose-700/60 leading-relaxed">3000 Fulton St<br>Brooklyn, NY 11208</p><a href="https://maps.app.goo.gl/c2hZPzdgvzmRm8dx9" target="_blank" class="inline-flex items-center gap-1.5 text-sm font-medium text-rose-500 hover:text-rose-400 transition-colors mt-2">Get Directions <iconify-icon icon="lucide:arrow-up-right" class="text-xs"></iconify-icon></a></div></div></div>
+                    <div class="observe-left delay-100 glass-card rounded-2xl p-6 group hover:shadow-lg transition-shadow"><div class="flex items-start gap-4"><div class="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center shrink-0 group-hover:bg-rose-100 transition-colors"><iconify-icon icon="lucide:phone" class="text-xl text-rose-500"></iconify-icon></div><div><h4 class="text-sm font-semibold text-rose-900 mb-1">Phone</h4><a href="tel:+13472546194" class="text-sm text-rose-700/60 hover:text-rose-500 transition-colors">+1 (347) 254-6194</a><p class="text-xs text-rose-400/50 mt-1">Tap to call</p></div></div></div>
+                    <div class="observe-fade delay-200 glass-card rounded-2xl p-6 group hover:shadow-lg transition-shadow">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center shrink-0 group-hover:bg-rose-100 transition-colors"><iconify-icon icon="lucide:clock" class="text-xl text-rose-500"></iconify-icon></div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-rose-900 mb-2">Business Hours</h4>
+                                <div class="space-y-1.5 text-sm">
+                                    <div class="flex justify-between gap-6"><span class="text-rose-700/50">Monday</span><span class="text-rose-900 font-medium">12:00 PM – 8:00 PM</span></div>
+                                    <div class="flex justify-between gap-6"><span class="text-rose-700/50">Tuesday</span><span class="text-rose-900 font-medium">12:00 PM – 8:00 PM</span></div>
+                                    <div class="flex justify-between gap-6"><span class="text-rose-700/50">Wednesday</span><span class="text-rose-900 font-medium">12:00 PM – 8:00 PM</span></div>
+                                    <div class="flex justify-between gap-6"><span class="text-rose-700/50">Thursday</span><span class="text-rose-900 font-medium">12:00 PM – 8:00 PM</span></div>
+                                    <div class="flex justify-between gap-6"><span class="text-rose-700/50">Friday</span><span class="text-rose-900 font-medium">12:00 PM – 9:00 PM</span></div>
+                                    <div class="flex justify-between gap-6"><span class="text-rose-700/50">Saturday</span><span class="text-rose-900 font-medium">12:00 PM – 8:30 PM</span></div>
+                                    <div class="flex justify-between gap-6"><span class="text-rose-700/50">Sunday</span><span class="text-rose-900 font-medium">10:30 AM – 6:30 PM</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="observe-left delay-300 flex flex-col gap-3">
+                        <a href="https://maps.app.goo.gl/c2hZPzdgvzmRm8dx9" target="_blank" class="btn-secondary w-full py-3.5 rounded-2xl text-center text-sm font-medium flex items-center justify-center gap-2"><iconify-icon icon="mdi:google" class="text-lg"></iconify-icon>Google Maps</a>
+                        <a href="https://www.facebook.com/events/3000-fulton-street-brooklyn-new-york/dollyhouse-nail-beauty-bar/1220705739512959/" target="_blank" class="w-full py-3.5 rounded-2xl text-center text-sm font-medium text-white flex items-center justify-center gap-2" style="background:#1877F2;"><iconify-icon icon="mdi:facebook" class="text-lg"></iconify-icon>Facebook</a>
+                        <a href="https://www.instagram.com/dolly.nailbar?igsh=cXV3cGtuNWFtOHRw" target="_blank" class="w-full py-3.5 rounded-2xl text-center text-sm font-medium text-white flex items-center justify-center gap-2" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);"><iconify-icon icon="mdi:instagram" class="text-lg"></iconify-icon>@dolly.nailbar</a>
+                    </div>
+                </div>
+                <div class="observe-right lg:col-span-3"><div class="rounded-3xl overflow-hidden h-full min-h-[450px] shadow-xl pink-glow-sm"><iframe src="https://maps.google.com/maps?q=Dollyhouse+Nail+%26+Beauty+Bar+3000+Fulton+St+Brooklyn+NY+11208&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;min-height:450px" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full"></iframe></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="relative bg-rose-950 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-5" style="background-image:radial-gradient(circle at 20% 50%,rgba(255,106,157,.5) 0%,transparent 50%),radial-gradient(circle at 80% 50%,rgba(201,169,110,.5) 0%,transparent 50%)"></div>
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+            <div class="py-16 lg:py-20 grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-5"><div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-rose-400 flex items-center justify-center"><iconify-icon icon="lucide:sparkles" class="text-white text-base"></iconify-icon></div><div class="flex flex-col"><span class="font-serif text-lg font-semibold leading-tight">Dollyhouse</span><span class="text-[9px] font-medium tracking-[0.2em] uppercase text-champagne/70">Nail & Beauty Bar</span></div></div>
+                    <p class="text-sm text-rose-200/50 font-light leading-relaxed mb-6">Brooklyn's premier luxury nail salon.</p>
+                    <div class="flex gap-3">
+                        <a href="https://www.instagram.com/dolly.nailbar?igsh=cXV3cGtuNWFtOHRw" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-rose-500/20 transition-all"><iconify-icon icon="mdi:instagram" class="text-lg text-rose-200/60"></iconify-icon></a>
+                        <a href="https://www.facebook.com/events/3000-fulton-street-brooklyn-new-york/dollyhouse-nail-beauty-bar/1220705739512959/" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-blue-500/20 transition-all"><iconify-icon icon="mdi:facebook" class="text-lg text-rose-200/60"></iconify-icon></a>
+                        <a href="https://maps.app.goo.gl/c2hZPzdgvzmRm8dx9" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-rose-500/20 transition-all"><iconify-icon icon="mdi:google" class="text-lg text-rose-200/60"></iconify-icon></a>
+                    </div>
+                </div>
+                <div><h4 class="text-xs font-semibold tracking-[0.15em] uppercase text-champagne/70 mb-5">Quick Links</h4><div class="space-y-3"><a href="#home" class="block text-sm text-rose-200/50 hover:text-white transition-colors">Home</a><a href="#services" class="block text-sm text-rose-200/50 hover:text-white transition-colors">Services</a><a href="#about" class="block text-sm text-rose-200/50 hover:text-white transition-colors">About</a><a href="#gallery" class="block text-sm text-rose-200/50 hover:text-white transition-colors">Gallery</a><a href="#contact" class="block text-sm text-rose-200/50 hover:text-white transition-colors">Contact</a></div></div>
+                <div><h4 class="text-xs font-semibold tracking-[0.15em] uppercase text-champagne/70 mb-5">Services</h4><div class="space-y-3"><a href="#services" class="block text-sm text-rose-200/50 hover:text-white transition-colors">Manicures & Gel</a><a href="#services" class="block text-sm text-rose-200/50 hover:text-white transition-colors">Acrylic & Dip Powder</a><a href="#services" class="block text-sm text-rose-200/50 hover:text-white transition-colors">Nail Art</a><a href="#services" class="block text-sm text-rose-200/50 hover:text-white transition-colors">Massages</a><a href="#services" class="block text-sm text-rose-200/50 hover:text-white transition-colors">Eyelash Extensions</a></div></div>
+                <div><h4 class="text-xs font-semibold tracking-[0.15em] uppercase text-champagne/70 mb-5">Connect</h4><div class="space-y-4"><div class="flex items-start gap-3"><iconify-icon icon="lucide:map-pin" class="text-champagne/50 mt-0.5 shrink-0"></iconify-icon><span class="text-sm text-rose-200/50">3000 Fulton St, Brooklyn, NY 11208</span></div><div class="flex items-center gap-3"><iconify-icon icon="lucide:phone" class="text-champagne/50 shrink-0"></iconify-icon><a href="tel:+13472546194" class="text-sm text-rose-200/50 hover:text-white transition-colors">(347) 254-6194</a></div><div class="flex items-center gap-3"><iconify-icon icon="mdi:instagram" class="text-champagne/50 shrink-0"></iconify-icon><a href="https://www.instagram.com/dolly.nailbar?igsh=cXV3cGtuNWFtOHRw" target="_blank" class="text-sm text-rose-200/50 hover:text-white transition-colors">@dolly.nailbar</a></div></div></div>
+            </div>
+            <div class="py-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-rose-200/30">© 2025 Dollyhouse Nail & Beauty Bar. All rights reserved.</p>
+                <div class="flex items-center gap-1 text-xs text-rose-200/30"><span>Made with</span><iconify-icon icon="lucide:heart" class="text-rose-500/50 text-sm"></iconify-icon><span>in Brooklyn, NY</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-gradient-to-br from-rose-500 to-rose-400 text-white shadow-xl shadow-rose-500/25 flex items-center justify-center z-40 opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:scale-110"><iconify-icon icon="lucide:chevron-up" class="text-xl"></iconify-icon></button>
+
+    <script>
+        // Navbar scroll effect
+        const navbar=document.getElementById('navbar');
+        window.addEventListener('scroll',()=>{
+            if(window.scrollY>50){navbar.style.background='rgba(254,249,245,0.9)';navbar.style.backdropFilter='blur(24px)';navbar.style.webkitBackdropFilter='blur(24px)';navbar.style.borderBottom='1px solid rgba(255,192,203,0.2)';navbar.style.boxShadow='0 4px 30px rgba(255,56,116,0.08)'}
+            else{navbar.style.background='transparent';navbar.style.backdropFilter='none';navbar.style.webkitBackdropFilter='none';navbar.style.borderBottom='none';navbar.style.boxShadow='none'}
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn=document.getElementById('mobileMenuBtn');
+        const mobileMenu=document.getElementById('mobileMenu');
+        const menuIcon=document.getElementById('menuIcon');
+        let menuOpen=false;
+        mobileMenuBtn.addEventListener('click',()=>{
+            menuOpen=!menuOpen;
+            if(menuOpen){
+                mobileMenu.style.maxHeight=mobileMenu.scrollHeight+'px';
+                menuIcon.setAttribute('icon','lucide:x');
+                navbar.style.background='rgba(254,249,245,0.95)';
+            }else{
+                mobileMenu.style.maxHeight='0';
+                menuIcon.setAttribute('icon','lucide:menu');
+                if(window.scrollY<=50){navbar.style.background='transparent'}
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link=>{
+            link.addEventListener('click',()=>{
+                menuOpen=false;
+                mobileMenu.style.maxHeight='0';
+                menuIcon.setAttribute('icon','lucide:menu');
+                if(window.scrollY<=50){navbar.style.background='transparent'}
+            });
+        });
+
+        // Active nav link highlight on scroll
+        const sections=document.querySelectorAll('section[id]');
+        const navLinks=document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll',()=>{
+            let current='';
+            sections.forEach(section=>{
+                const sectionTop=section.offsetTop-100;
+                if(window.scrollY>=sectionTop){current=section.getAttribute('id')}
+            });
+            navLinks.forEach(link=>{
+                link.classList.remove('active');
+                if(link.getAttribute('href')==='#'+current){link.classList.add('active')}
+            });
+        });
+
+        // Intersection Observer for animations
+        const observer=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){const el=en.target;let d=0;['delay-50','delay-100','delay-200','delay-300','delay-400'].forEach(dc=>{if(el.classList.contains(dc))d=parseInt(dc.replace('delay-',''))});setTimeout(()=>el.classList.add('visible'),d);observer.unobserve(el)}})},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+        document.querySelectorAll('.observe-fade,.observe-scale,.observe-left,.observe-right').forEach(el=>observer.observe(el));
+
+        // Lightbox
+        function openLightbox(el){document.getElementById('lightboxImg').src=el.querySelector('img').src;document.getElementById('lightbox').classList.add('active');document.body.style.overflow='hidden'}
+        function closeLightbox(){document.getElementById('lightbox').classList.remove('active');document.body.style.overflow=''}
+        document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+
+        // Back to top button
+        const btt=document.getElementById('backToTop');
+        window.addEventListener('scroll',()=>{if(window.scrollY>600){btt.style.opacity='1';btt.style.transform='translateY(0)';btt.style.pointerEvents='auto'}else{btt.style.opacity='0';btt.style.transform='translateY(1rem)';btt.style.pointerEvents='none'}});
+        btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-72,behavior:'smooth'})})});
+    </script>
+</body>
+</html>
